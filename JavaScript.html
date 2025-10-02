@@ -1,0 +1,46 @@
+<script>
+      function salvarEstilo(numEstilo)
+      {
+        google.script.run.withSuccessHandler(
+          function(obj)
+          {
+            //alert('fontWeight recebido: ' + obj.fontWeight);
+            
+            let botoes = document.getElementsByClassName('botao'+numEstilo);
+
+            Array.from(botoes).forEach(botao => {
+              botao.style.color = obj.corLetra;
+              botao.style.backgroundColor = obj.corFundo;
+              botao.style.fontSize = obj.fontSize;
+              botao.style.fontWeight = obj.fontWeight;
+              botao.style.fontStyle = obj.fontStyle;
+            });
+          }).salvarEstilo(numEstilo);
+      }
+
+      window.onload = function()
+      {
+        google.script.run.withSuccessHandler(
+          function(obj)
+          {
+            //alert('fontWeight recebido: ' + obj.fontWeight);
+            Object.keys(obj).forEach(propriedades => {
+
+              //se for a cor de fundo
+              if(propriedades.slice(0,8) == 'corFundo')
+              {
+                let botoes = document.getElementsByClassName('botao'+propriedades.slice(8));
+                Array.from(botoes).forEach(botao => botao.style.backgroundColor = obj[propriedades]);
+              }
+              //se for a cor da letra
+              else if(propriedades.slice(0,8) == 'corLetra')
+              {
+                let botoes = document.getElementsByClassName('botao'+propriedades.slice(8));
+                Array.from(botoes).forEach(botao => botao.style.color = obj[propriedades]);
+              }
+            })
+                        
+         }).carregarEstilos();
+      }
+
+    </script>
